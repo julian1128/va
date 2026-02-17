@@ -1,0 +1,115 @@
+###
+# ═══════════════════════════════════════════════════════════════════════════
+# ARCHIVO DE PRUEBAS HTTP
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# ✏️ MODIFICAR:
+#    - Línea 13: Cambia el puerto si usaste otro en launchSettings.json
+#    - Líneas 18, 22, 28, 39, 48: Reemplaza "{{RUTA}}" por tu ruta (ej: productos)
+#    - Líneas 32-35: Ajusta el JSON con los campos de tu modelo
+#    - Líneas 42-45: Ajusta el JSON con los campos de tu modelo
+#
+# ⚠️ INSTRUCCIONES:
+#    1. Abre este archivo en Visual Studio o VS Code
+#    2. Verás botones "Send Request" arriba de cada petición
+#    3. Haz clic en ellos para ejecutar las pruebas
+#    4. La respuesta aparecerá en un panel lateral
+#
+# 💡 ORDEN RECOMENDADO:
+#    1. GET all → ver el registro de ejemplo
+#    2. POST → crear uno nuevo y copiar su ID del response
+#    3. GET by ID → pegar el ID copiado para consultarlo
+#    4. PUT → actualizarlo con el ID
+#    5. PATCH → cambiar su estado a inactivo
+#    6. GET all → verificar que ya no aparece (está inactivo)
+#
+# ═══════════════════════════════════════════════════════════════════════════
+###
+
+# Variable con la URL base del servidor
+@baseUrl = https://localhost:7001
+
+### ═══════════════════════════════════════════════════════════════════════
+### 1️⃣ OBTENER TODOS LOS REGISTROS ACTIVOS
+### ═══════════════════════════════════════════════════════════════════════
+### Método: GET
+### Endpoint: /api/{{RUTA}}
+### Respuesta esperada: 200 OK + array JSON
+
+GET {{baseUrl}}/api/{{RUTA}}
+
+### ═══════════════════════════════════════════════════════════════════════
+### 2️⃣ OBTENER UN REGISTRO POR ID
+### ═══════════════════════════════════════════════════════════════════════
+### Método: GET
+### Endpoint: /api/{{RUTA}}/{id}
+### ⚠️ REEMPLAZA el GUID de abajo por uno real de tu lista
+### Respuesta esperada: 200 OK + objeto JSON, o 404 si no existe
+
+GET {{baseUrl}}/api/{{RUTA}}/00000000-0000-0000-0000-000000000000
+
+### ═══════════════════════════════════════════════════════════════════════
+### 3️⃣ CREAR UN NUEVO REGISTRO
+### ═══════════════════════════════════════════════════════════════════════
+### Método: POST
+### Endpoint: /api/{{RUTA}}
+### Body: JSON con los campos (NO envíes el ID ni el isActive)
+### Respuesta esperada: 201 Created + Location header + objeto con ID
+
+POST {{baseUrl}}/api/{{RUTA}}
+Content-Type: application/json
+
+{
+  "{{CAMPO_1}}": "Nuevo registro desde HTTP",
+  "{{CAMPO_2}}": "Valor de prueba",
+  "{{CAMPO_3}}": "Otro valor"
+}
+
+### ═══════════════════════════════════════════════════════════════════════
+### 4️⃣ ACTUALIZAR UN REGISTRO EXISTENTE
+### ═══════════════════════════════════════════════════════════════════════
+### Método: PUT
+### Endpoint: /api/{{RUTA}}/{id}
+### ⚠️ REEMPLAZA el GUID de abajo por uno real
+### Body: JSON con los campos a modificar
+### Respuesta esperada: 204 No Content (sin body), o 404 si no existe
+
+PUT {{baseUrl}}/api/{{RUTA}}/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "{{CAMPO_1}}": "Registro actualizado",
+  "{{CAMPO_2}}": "Valor modificado",
+  "{{CAMPO_3}}": "Otro cambio"
+}
+
+### ═══════════════════════════════════════════════════════════════════════
+### 5️⃣ CAMBIAR ESTADO (Activar/Desactivar)
+### ═══════════════════════════════════════════════════════════════════════
+### Método: PATCH
+### Endpoint: /api/{{RUTA}}/{id}/change-status
+### ⚠️ REEMPLAZA el GUID de abajo por uno real
+### Respuesta esperada: 200 OK + mensaje de confirmación, o 404 si no existe
+### 💡 Si el registro está activo (1) lo pone inactivo (0) y viceversa
+
+PATCH {{baseUrl}}/api/{{RUTA}}/00000000-0000-0000-0000-000000000000/change-status
+
+###
+# ═══════════════════════════════════════════════════════════════════════════
+# NOTAS FINALES
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# 🔍 Ver la documentación interactiva:
+#    Abre en el navegador: https://localhost:7001/scalar
+#
+# 🐛 Si obtienes errores:
+#    - 404: La ruta no existe o el servidor no está corriendo
+#    - 400: El JSON tiene campos incorrectos o falta un [Required]
+#    - 500: Error interno del servidor (revisa la consola de .NET)
+#
+# 💾 Recordatorio:
+#    Los datos solo existen en memoria mientras el servidor está corriendo.
+#    Al reiniciar, se pierden todos los cambios y vuelves al estado inicial.
+#
+# ═══════════════════════════════════════════════════════════════════════════
+###

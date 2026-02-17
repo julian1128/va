@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       CONFIGURACIÓN DEL PROYECTO
+       ═══════════════════════════════════════════════════════════════════
+       ✏️ MODIFICABLE: Cambia "{{PROYECTO}}" por el nombre de tu proyecto
+       ⚠️ NO TOCAR: Los valores de TargetFramework, Nullable e ImplicitUsings
+  ══════════════════════════════════════════════════════════════════════ -->
+
+  <PropertyGroup>
+    <!-- Versión de .NET a usar (NO CAMBIAR a menos que sepas qué haces) -->
+    <TargetFramework>net10.0</TargetFramework>
+    
+    <!-- Activa advertencias de posibles valores null (MANTENER en enable) -->
+    <Nullable>enable</Nullable>
+    
+    <!-- Importa automáticamente namespaces comunes (MANTENER en enable) -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       PAQUETES NUGET
+       ═══════════════════════════════════════════════════════════════════
+       ✏️ MODIFICABLE: Puedes agregar más paquetes aquí si los necesitas
+       ⚠️ NO ELIMINAR: Estos dos paquetes son esenciales para el proyecto
+  ══════════════════════════════════════════════════════════════════════ -->
+  
+  <ItemGroup>
+    <!-- Paquete oficial de Microsoft para generar documentación OpenAPI -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.2" />
+    
+    <!-- Interfaz visual moderna para explorar y probar los endpoints -->
+    <PackageReference Include="Scalar.AspNetCore" Version="2.12.30" />
+  </ItemGroup>
+
+</Project>

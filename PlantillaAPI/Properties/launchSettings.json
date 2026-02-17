@@ -1,0 +1,46 @@
+{
+  /*
+    ═══════════════════════════════════════════════════════════════════════
+    LAUNCHSETTINGS.JSON — Configuración de perfiles de lanzamiento
+    ═══════════════════════════════════════════════════════════════════════
+    
+    ✏️ MODIFICAR:
+       - Línea 28: Cambia los puertos si están ocupados
+       - Línea 29: URL que se abre en el navegador al iniciar
+    
+    ⚠️ NO TOCAR:
+       - La variable ASPNETCORE_ENVIRONMENT = Development
+       - Este archivo NO se publica en producción (es solo para desarrollo)
+    
+    💡 PERFILES:
+       - "https": usa certificado SSL (localhost:7001)
+       - "http": sin SSL (localhost:5000)
+       - Visual Studio usa el primero por defecto
+    
+    ═══════════════════════════════════════════════════════════════════════
+  */
+
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "https": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "scalar",
+      "applicationUrl": "https://localhost:7001;http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "scalar",
+      "applicationUrl": "http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

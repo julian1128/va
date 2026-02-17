@@ -1,0 +1,15 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\PlantillaAPI",
+    "\\PlantillaAPI\\Controllers",
+    "\\PlantillaAPI\\Interfaces",
+    "\\PlantillaAPI\\Models",
+    "\\PlantillaAPI\\obj",
+    "\\PlantillaAPI\\obj\\Debug",
+    "\\PlantillaAPI\\Properties",
+    "\\PlantillaAPI\\Services"
+  ],
+  "SelectedNode": "\\PlantillaAPI\\Controllers\\{{CONTROLADOR}}.cs",
+  "PreviewInSolutionExplorer": false
+}
